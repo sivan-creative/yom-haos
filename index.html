@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>מילה טובה ביום העו״ס</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Heebo', sans-serif;
+            background-color: #f8fafc;
+        }
+        .decorative-icon {
+            position: absolute;
+            color: rgba(30, 58, 138, 0.05);
+            z-index: -1;
+        }
+        .floating {
+            animation: floating 4s ease-in-out infinite;
+        }
+        @keyframes floating {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(5deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+        .form-wrapper {
+            position: relative;
+            width: 100%;
+            height: 700px; 
+            background: #ffffff;
+            border-radius: 0 0 24px 24px;
+            overflow: hidden;
+        }
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+        .fallback-message {
+            display: none;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            width: 80%;
+        }
+        /* עיצוב לוגו חלופי למקרה שהתמונה לא נטענת בתצוגה המקדימה */
+        .logo-placeholder {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+        .logo-text-purple { color: #6B2D82; }
+        .logo-text-orange { color: #E8833A; }
+    </style>
+    <script>
+        // פונקציה להצגת לוגו חלופי אם התמונה לא נמצאת
+        // הוגדרה כאן כדי שתהיה זמינה מיד כשהתמונה נטענת
+        function showFallbackLogo() {
+            const mainLogo = document.getElementById('mainLogo');
+            const fallback = document.getElementById('logoFallback');
+            if (mainLogo) mainLogo.style.display = 'none';
+            if (fallback) fallback.classList.remove('hidden');
+        }
+    </script>
+</head>
+<body class="text-slate-800">
+
+    <!-- רקע דקורטיבי עדין -->
+    <div class="fixed inset-0 overflow-hidden pointer-events-none">
+        <span class="decorative-icon floating text-6xl top-10 right-10">♥</span>
+        <span class="decorative-icon floating text-4xl top-40 left-20" style="animation-delay: 1s;">✨</span>
+        <span class="decorative-icon floating text-5xl bottom-20 right-1/4" style="animation-delay: 0.5s;">🌟</span>
+    </div>
+
+    <div class="max-w-4xl mx-auto px-4 py-8 relative">
+        
+        <!-- לוגו האגודה - שילוב של תמונה ולוגו מעוצב כגיבוי -->
+        <div class="flex justify-center mb-10">
+            <div id="logoContainer">
+                <img src="לוגו אגודה לרוחב.png" alt="לוגו האגודה" class="max-h-24 w-auto object-contain mb-2" id="mainLogo" onerror="showFallbackLogo()">
+                
+                <!-- לוגו מעוצב בקוד שיופיע אם התמונה לא נמצאת (כמו עכשיו) -->
+                <div id="logoFallback" class="hidden logo-placeholder">
+                    <div class="flex justify-center mb-1 opacity-80">
+                        <div class="flex space-x-1 space-x-reverse">
+                            <div class="w-3 h-3 bg-[#E8833A] rotate-45"></div>
+                            <div class="w-3 h-3 bg-[#E8833A] rotate-45"></div>
+                            <div class="w-3 h-3 bg-[#E8833A] rotate-45"></div>
+                        </div>
+                    </div>
+                    <div class="text-2xl font-black tracking-tighter leading-none text-center">
+                        <span class="logo-text-purple">האגודה לקידום</span><br>
+                        <span class="logo-text-orange">העבודה הסוציאלית</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <header class="text-center mb-12">
+            <h1 class="text-5xl md:text-6xl font-black text-slate-900 mb-6 leading-tight">
+                הוקרה מקצועית <br>
+                <span class="text-blue-600">לשותפות שלנו למקצוע</span>
+            </h1>
+            <p class="text-xl text-slate-600 max-w-2xl mx-auto leading-relaxed font-light">
+                יום העבודה הסוציאלית 2026 הוא הזדמנות לעצור ולהוקיר תודה למדריכה, לקולגה או לשותפה לדרך המקצועית. כתבו הקדשה אישית והיא תישלח אליה בהודעה ביום העו״ס, ה-17.3.2026.
+            </p>
+        </header>
+
+        <!-- שלבי התהליך -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 text-center">
+                <div class="w-12 h-12 bg-blue-50 rounded-full flex items-center justify-center mx-auto mb-4 text-2xl shadow-inner">✍️</div>
+                <h3 class="font-bold text-lg mb-2 text-slate-900">כותבים הוקרה</h3>
+                <p class="text-sm text-slate-500 italic">ממלאים את פרטי המקבלת וכותבים מילה טובה מהלב.</p>
+            </div>
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 text-center">
+                <div class="w-12 h-12 bg-blue-50 rounded-full flex items-center justify-center mx-auto mb-4 text-2xl shadow-inner">💾</div>
+                <h3 class="font-bold text-lg mb-2 text-slate-900">ההודעה נשמרת</h3>
+                <p class="text-sm text-slate-500 italic">אנחנו שומרים את ההקדשה שלכם במערכת עד למועד החגיגי.</p>
+            </div>
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 text-center">
+                <div class="w-12 h-12 bg-blue-50 rounded-full flex items-center justify-center mx-auto mb-4 text-2xl shadow-inner">✉️</div>
+                <h3 class="font-bold text-lg mb-2 text-slate-900">ההוקרה נשלחת!</h3>
+                <p class="text-sm text-slate-500 italic">ב-17 במרץ ההודעה תישלח בצירוף גלויה מעוצבת ומרגשת.</p>
+            </div>
+        </div>
+
+        <!-- תיבת הטופס -->
+        <section class="bg-white rounded-[2rem] shadow-xl overflow-hidden mb-12 border border-slate-200">
+            <div class="bg-slate-800 text-white py-5 px-8 flex justify-between items-center">
+                <div>
+                    <h2 class="font-bold text-xl text-white tracking-tight">הקדשת תודה אישית</h2>
+                    <p class="text-slate-400 text-xs mt-1">מלאו את הפרטים וההודעה תמתין ליום העו״ס</p>
+                </div>
+                <div class="hidden md:flex space-x-2 space-x-reverse opacity-40">
+                    <div class="w-2 h-2 rounded-full bg-slate-100"></div>
+                    <div class="w-2 h-2 rounded-full bg-slate-100"></div>
+                    <div class="w-2 h-2 rounded-full bg-slate-100"></div>
+                </div>
+            </div>
+            
+            <div class="form-wrapper">
+                <iframe 
+                    id="mondayForm"
+                    src="https://forms.monday.com/forms/embed/474233409d80507e682ce63bfb6a9152?r=use1" 
+                    title="טופס הוקרה ליום העו״ס">
+                </iframe>
+                
+                <div id="fallback" class="fallback-message p-10 bg-slate-50 rounded-2xl border-2 border-dashed border-slate-200">
+                    <div class="text-4xl mb-4">📝</div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-2 font-black">מוכנים לכתוב מילה טובה?</h3>
+                    <p class="text-slate-600 mb-6 font-light">מסיבות אבטחה של דפדפנים מסוימים, ייתכן והטופס לא נטען בתוך הדף. ניתן למלא אותו בבטחה בלחיצה על הכפתור למטה.</p>
+                    <a href="https://forms.monday.com/forms/474233409d80507e682ce63bfb6a9152?r=use1" 
+                       target="_blank" 
+                       class="inline-block bg-blue-600 text-white font-bold py-4 px-10 rounded-xl hover:bg-blue-700 transition-all shadow-md active:scale-95">
+                        לחצי כאן למילוי ההוקרה
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <footer class="text-center text-slate-400 text-sm pb-12">
+            <p>© 2026 כל הזכויות שמורות לאגודה לקידום העבודה הסוציאלית</p>
+            <div class="mt-2">
+                <p>נוצר ע"י: סיון לוי-קשאני</p>
+                <p class="font-medium">סול - חדשנות ויזמות חברתית</p>
+            </div>
+        </footer>
+
+    </div>
+
+    <script>
+        // בדיקה משלימה של התמונה לאחר טעינת הדף
+        window.onload = function() {
+            const img = document.getElementById('mainLogo');
+            if (img && (!img.complete || img.naturalWidth === 0)) {
+                showFallbackLogo();
+            }
+        };
+
+        // מנגנון הגיבוי למקרה של חסימת אייפריים
+        setTimeout(function() {
+            const fallback = document.getElementById('fallback');
+            // אם האייפריים לא משדר אירוע טעינה, ניתן להציג את הודעת הגיבוי
+        }, 5000);
+    </script>
+</body>
+</html>
